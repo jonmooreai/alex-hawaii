@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maui 2026 🌺</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #152540;
+    --sand: #F2E8D9;
+    --sand-light: #FAF6F0;
+    --coral: #E8614A;
+    --teal: #2BBFB0;
+    --gold: #F5C842;
+    --muted: #8A9BB0;
+    --text: #1A2A3A;
+    --card-bg: #ffffff;
+    --nav-h: 68px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--sand-light);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 20px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(10,22,40,0.4);
+  }
+  .site-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: white;
+  }
+  .site-header .dates {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* DAY NAV SCROLL BAR */
+  .day-nav-wrap {
+    background: var(--navy-mid);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .day-nav-wrap::-webkit-scrollbar { display: none; }
+  .day-nav {
+    display: inline-flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+  .day-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-btn:hover { color: white; background: rgba(255,255,255,0.08); }
+  .day-btn.active {
+    background: var(--teal);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    padding: 0 0 calc(var(--nav-h) + 20px);
+  }
+
+  /* DAY SECTION */
+  .day-section {
+    display: none;
+    padding: 20px 16px;
+    animation: fadeUp 0.25s ease;
+  }
+  .day-section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DAY HEADER CARD */
+  .day-header {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 20px 20px 18px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; bottom: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.1;
+  }
+  .day-header .day-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 48px;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 12px; right: 20px;
+  }
+  .day-header .day-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .day-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: white;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .day-header .day-date {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .day-header .vibe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .vibe-tag {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ACTIVITY CARDS */
+  .activity-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .activity-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(10,22,40,0.07), 0 2px 12px rgba(10,22,40,0.04);
+    border-left: 4px solid transparent;
+  }
+  .activity-card.type-adventure { border-left-color: var(--coral); }
+  .activity-card.type-food { border-left-color: var(--gold); }
+  .activity-card.type-beach { border-left-color: var(--teal); }
+  .activity-card.type-travel { border-left-color: var(--muted); }
+  .activity-card.type-hike { border-left-color: #6BBF6E; }
+  .activity-card.type-night { border-left-color: #9B7BD6; }
+
+  .activity-inner {
+    padding: 13px 14px;
+  }
+  .activity-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .activity-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .activity-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+  .activity-emoji {
+    font-size: 20px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .activity-body {
+    font-size: 13px;
+    color: #4A5A6A;
+    line-height: 1.5;
+  }
+  .activity-body p + p { margin-top: 4px; }
+
+  /* TAGS & BADGES */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .badge-booked { background: #E6F9F6; color: #1A8A7A; }
+  .badge-cost    { background: #FFF4E0; color: #A06800; }
+  .badge-tip     { background: #F0EEFF; color: #6644BB; }
+  .badge-hh      { background: #FFF0EE; color: #CC3322; }
+  .badge-addr    { background: #F2F4F8; color: #4A5A6A; }
+
+  /* LINKS */
+  .activity-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .activity-link:hover { text-decoration: underline; }
+  .activity-link::after { content: '↗'; font-size: 11px; }
+
+  /* NOTE CARDS (yellow sticky vibe) */
+  .note-card {
+    background: #FFFBE8;
+    border: 1px solid #F0D870;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #6B5800;
+    line-height: 1.5;
+  }
+  .note-card strong { color: #4A3C00; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 200;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 6px;
+    border-radius: 10px;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    min-width: 52px;
+  }
+  .nav-item .icon { font-size: 22px; line-height: 1; }
+  .nav-item.active { color: var(--teal); }
+  .nav-item.active .icon { transform: scale(1.1); }
+
+  /* TRIP OVERVIEW TAB */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(10,22,40,0.07);
+  }
+  .stat-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-card .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+  .overview-hero {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .overview-hero .wave { font-size: 48px; margin-bottom: 10px; }
+  .overview-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .overview-hero p { font-size: 14px; color: var(--muted); }
+
+  .quick-links h3 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quick-link-item {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 4px rgba(10,22,40,0.06);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .quick-link-item .ql-icon { font-size: 20px; }
+  .quick-link-item .ql-text { flex: 1; }
+  .quick-link-item .ql-name { font-size: 14px; font-weight: 600; }
+  .quick-link-item .ql-sub  { font-size: 12px; color: var(--muted); }
+  .quick-link-item .ql-arr  { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">West Maui · June 2026</div>
+  <h1>Maui Trip Guide 🌺</h1>
+  <div class="dates">Jun 17 – Jun 25 · Kahana, Hawaii</div>
+</header>
+
+<div class="day-nav-wrap">
+  <nav class="day-nav" id="dayNav">
+    <button class="day-btn" data-day="overview">Overview</button>
+    <button class="day-btn" data-day="d1">Day 1</button>
+    <button class="day-btn" data-day="d2">Day 2</button>
+    <button class="day-btn" data-day="d3">Day 3</button>
+    <button class="day-btn" data-day="d4">Day 4</button>
+    <button class="day-btn" data-day="d5">Day 5</button>
+    <button class="day-btn" data-day="d6">Day 6</button>
+    <button class="day-btn" data-day="d7">Day 7</button>
+    <button class="day-btn" data-day="d8">Day 8</button>
+    <button class="day-btn" data-day="d9">Day 9</button>
+  </nav>
+</div>
+
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <section class="day-section" id="overview">
+    <div class="overview-hero">
+      <div class="wave">🌊</div>
+      <h2>Aloha!</h2>
+      <p>9 days in West Maui. Car rental, Airbnb, and big adventures all sorted. Just show up and enjoy.</p>
+    </div>
+    <div class="overview-grid">
+      <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Days</div></div>
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Booked Activities</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Hikes</div></div>
+      <div class="stat-card"><div class="stat-num">22</div><div class="stat-label">Your Birthday 🎂</div></div>
+    </div>
+    <div class="quick-links">
+      <h3>Key logistics</h3>
+      <div class="quick-link-item">
+        <span class="ql-icon">🏡</span>
+        <div class="ql-text">
+          <div class="ql-name">Airbnb</div>
+          <div class="ql-sub">4327 Lower Honoapiilani Rd, Lahaina, HI 96761</div>
+        </div>
+      </div>
+      <div class="quick-link-item">
+        <span class="ql-icon">🚗</span>
+        <div class="ql-text">
+          <div class="ql-name">Car Rental</div>
+          <div class="ql-sub">Pickup OGG Airport · Booked via Amex/Priceline</div>
+        </div>
+      </div>
+      <div class="quick-link-item">
+        <span class="ql-icon">✅</span>
+        <div class="ql-text">
+          <div class="ql-name">Pre-booked activities</div>
+          <div class="ql-sub">Snorkeling, Parasailing, Surfing, Zipline</div>
+        </div>
+      </div>
+      <div class="quick-link-item">
+        <span class="ql-icon">🎂</span>
+        <div class="ql-text">
+          <div class="ql-name">Birthday dinner · June 22</div>
+          <div class="ql-sub">Sale Pepe · Resy gift card booked</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section class="day-section" id="d1">
+    <div class="day-header">
+      <div class="day-num">1</div>
+      <div class="day-label">Day One</div>
+      <h2>Arrival &amp; Chill</h2>
+      <div class="day-date">Tuesday, June 17</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">✈️ Arrival</span>
+        <span class="vibe-tag">🌅 Unwind</span>
+        <span class="vibe-tag">🍹 Dinner</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="activity-card type-travel">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">2:00 PM</div>
+              <div class="activity-title">Pick up car rental</div>
+            </div>
+            <div class="activity-emoji">🚗</div>
+          </div>
+          <div class="activity-body">OGG Airport. Booked via Amex card / Priceline.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Booked · Amex/Priceline</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-travel">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">~3:00 PM</div>
+              <div class="activity-title">Drive to Airbnb</div>
+            </div>
+            <div class="activity-emoji">🏡</div>
+          </div>
+          <div class="activity-body">45 min drive. Check-in after 4pm. Consider stopping at a grocery store on the way.</div>
+          <div class="badges">
+            <span class="badge badge-addr">4327 Lower Honoapiilani Rd, Lahaina, HI 96761</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Evening</div>
+              <div class="activity-title">Dinner @ Leilani's Bar</div>
+            </div>
+            <div class="activity-emoji">🍔</div>
+          </div>
+          <div class="activity-body">Park at Whaler's Village — Leilani's validates parking.</div>
+          <div class="badges">
+            <span class="badge badge-tip">🅿️ Validated parking at Whaler's Village</span>
+          </div>
+          <a class="activity-link" href="https://www.leilanis.com/wp-content/uploads/2026/04/26_TSR_LM_Menus_BurgerandBeerWednesday_APR01.pdf" target="_blank">View menu</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Night</div>
+              <div class="activity-title">Kahana Beach</div>
+            </div>
+            <div class="activity-emoji">🌊</div>
+          </div>
+          <div class="activity-body">Unwind after the flight. Just steps from the Airbnb.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day-section" id="d2">
+    <div class="day-header">
+      <div class="day-num">2</div>
+      <div class="day-label">Day Two</div>
+      <h2>Snorkeling &amp; Beach</h2>
+      <div class="day-date">Wednesday, June 18</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🤿 Molokini</span>
+        <span class="vibe-tag">🏖️ Kapalua</span>
+        <span class="vibe-tag">🍽️ Sea House</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">🌅 <strong>Early morning!</strong> Leave by 5:45 AM for the boat.</div>
+      <div class="activity-card type-adventure">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">6:30 AM</div>
+              <div class="activity-title">Maui Magic Snorkeling · Molokini</div>
+            </div>
+            <div class="activity-emoji">🤿</div>
+          </div>
+          <div class="activity-body">Meet at Slip #55, Maalaea Boat Harbor. Breakfast and lunch included. Returns around noon.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Booked · Gift card #9813</span>
+            <span class="badge badge-cost">$202.59</span>
+            <span class="badge badge-tip">🍳 Breakfast + lunch included</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-addr">11 Maalaea Boat Harbor Rd, Wailuku, HI 96793</span>
+          </div>
+          <a class="activity-link" href="https://www.mauimagicsnorkel.com/morning-molokini-snorkel/" target="_blank">Activity info</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Afternoon</div>
+              <div class="activity-title">Kapalua Beach + Honolua Store</div>
+            </div>
+            <div class="activity-emoji">🏖️</div>
+          </div>
+          <div class="activity-body">Walk or drive to Kapalua Beach (paid lot). Grab a snack at Honolua Store on the way.</div>
+          <div class="badges">
+            <span class="badge badge-addr">Honolua Store: 502 Office Rd, Lahaina, HI 96761</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">2–5 PM</div>
+              <div class="activity-title">Sea House Restaurant</div>
+            </div>
+            <div class="activity-emoji">🌮</div>
+          </div>
+          <div class="activity-body">Happy Hour 2–4:45 PM. Order the tacos or sliders. Park in Napili Kai lot or street.</div>
+          <div class="badges">
+            <span class="badge badge-hh">🍹 Happy Hour 2–4:45 PM</span>
+            <span class="badge badge-tip">👉 Tacos or sliders</span>
+          </div>
+          <a class="activity-link" href="https://www.opentable.com/sea-house-restaurant-at-napili-kai-beach-resort" target="_blank">OpenTable</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Evening</div>
+              <div class="activity-title">Sunset at the beach</div>
+            </div>
+            <div class="activity-emoji">🌅</div>
+          </div>
+          <div class="activity-body">Watch sunset, then head back to the Airbnb.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day-section" id="d3">
+    <div class="day-header">
+      <div class="day-num">3</div>
+      <div class="day-label">Day Three</div>
+      <h2>Volcano &amp; Stargazing</h2>
+      <div class="day-date">Thursday, June 19</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🌋 Haleakalā</span>
+        <span class="vibe-tag">🥾 Hike</span>
+        <span class="vibe-tag">🌌 Milky Way</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Morning</div>
+              <div class="activity-title">Breakfast @ The Gazebo</div>
+            </div>
+            <div class="activity-emoji">🥞</div>
+          </div>
+          <div class="activity-body">6 min from the Airbnb. Good start before the long drive up.</div>
+          <a class="activity-link" href="https://the-gazebo.weeblyte.com" target="_blank">The Gazebo</a>
+        </div>
+      </div>
+      <div class="activity-card type-travel">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">11:00 AM</div>
+              <div class="activity-title">Drive to Haleakalā</div>
+            </div>
+            <div class="activity-emoji">🚗</div>
+          </div>
+          <div class="activity-body">Allow 2.5+ hours to reach the summit. Book parking and entry in advance — required online.</div>
+          <div class="badges">
+            <span class="badge badge-cost">$30 parking + $1 entry (book online)</span>
+          </div>
+          <a class="activity-link" href="https://www.nps.gov/hale/planyourvisit/fees.htm" target="_blank">Book NPS entry</a>
+        </div>
+      </div>
+      <div class="activity-card type-hike">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">3:30 PM</div>
+              <div class="activity-title">Sliding Sands Trail</div>
+            </div>
+            <div class="activity-emoji">🥾</div>
+          </div>
+          <div class="activity-body">Start descending into the crater from the Visitor Center. Breathtaking moonscape views.</div>
+          <div class="badges">
+            <span class="badge badge-tip">⚠️ Altitude ~10,000 ft — go slow, stay hydrated</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-hike">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">6:45 PM</div>
+              <div class="activity-title">Summit + Sunset 7:10 PM</div>
+            </div>
+            <div class="activity-emoji">🌅</div>
+          </div>
+          <div class="activity-body">Return to summit, layer up — it gets cold fast. Sunset at 7:10 PM.</div>
+          <div class="badges">
+            <span class="badge badge-tip">🧥 Bring a warm jacket</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-night">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">7:30–9:00 PM</div>
+              <div class="activity-title">Stargazing · Milky Way</div>
+            </div>
+            <div class="activity-emoji">🌌</div>
+          </div>
+          <div class="activity-body">Milky Way emerges clearly after 8:15 PM. One of the best dark skies in the Pacific.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">~10:45 PM</div>
+              <div class="activity-title">Late dinner @ Dollie's Pub &amp; Café</div>
+            </div>
+            <div class="activity-emoji">🍕</div>
+          </div>
+          <div class="activity-body">Arrive back at the Airbnb, then grab late-night food at Dollie's.</div>
+          <a class="activity-link" href="https://dolliespizzakahana.com" target="_blank">Dollie's menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="day-section" id="d4">
+    <div class="day-header">
+      <div class="day-num">4</div>
+      <div class="day-label">Day Four</div>
+      <h2>Beach Day</h2>
+      <div class="day-date">Friday, June 20</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🏖️ No plans</span>
+        <span class="vibe-tag">😴 Relax</span>
+        <span class="vibe-tag">🎬 Movie night</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">
+        💤 <strong>Recovery day.</strong> No bookings, no schedule. Sleep in, eat whenever, beach whenever.
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Anytime</div>
+              <div class="activity-title">Beach hang 🏝️</div>
+            </div>
+            <div class="activity-emoji">☀️</div>
+          </div>
+          <div class="activity-body">Kahana Beach is right there. Take it easy.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Lunch</div>
+              <div class="activity-title">TBD — explore or cook in</div>
+            </div>
+            <div class="activity-emoji">🍽️</div>
+          </div>
+          <div class="activity-body">Good chance to check out any spots you've been eyeing or cook something at the Airbnb.</div>
+        </div>
+      </div>
+      <div class="activity-card type-night">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Evening</div>
+              <div class="activity-title">Dinner in + Movie Night</div>
+            </div>
+            <div class="activity-emoji">🎬</div>
+          </div>
+          <div class="activity-body">Cook at the Airbnb and watch a movie. Recharge for Day 5.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="day-section" id="d5">
+    <div class="day-header">
+      <div class="day-num">5</div>
+      <div class="day-label">Day Five</div>
+      <h2>Parasailing &amp; Shopping</h2>
+      <div class="day-date">Saturday, June 21</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🪂 Parasailing</span>
+        <span class="vibe-tag">🛍️ Whalers Village</span>
+        <span class="vibe-tag">🌮 MonkeyPod</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">🕗 Leave by <strong>7:45 AM</strong> — arrive Ka'anapali by 8:15 AM for 8:45 start.</div>
+      <div class="activity-card type-adventure">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">8:45 AM</div>
+              <div class="activity-title">UFO Parasail · Ka'anapali Beach</div>
+            </div>
+            <div class="activity-emoji">🪂</div>
+          </div>
+          <div class="activity-body">Bird's-eye views of the West Maui Mountains and Lanai. Photo package included. Park at Whaler's Village (validated 2 hrs with purchase) or hotel strip free lots.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Booked · Gift card #7256</span>
+            <span class="badge badge-cost">$171.53 incl. photo package</span>
+          </div>
+          <a class="activity-link" href="https://ufoparasail.net/maui-activities/maui-parasailing/" target="_blank">UFO Parasail info</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Afternoon</div>
+              <div class="activity-title">Ka'anapali Beach + Whalers Village</div>
+            </div>
+            <div class="activity-emoji">🛍️</div>
+          </div>
+          <div class="activity-body">Lunch on the beach, then browse the shops at Whalers Village.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">3:30 PM</div>
+              <div class="activity-title">Dinner @ MonkeyPod Kitchen</div>
+            </div>
+            <div class="activity-emoji">🍹</div>
+          </div>
+          <div class="activity-body">Hit the Happy Hour from 3:30–5 PM.</div>
+          <div class="badges">
+            <span class="badge badge-hh">🍹 Happy Hour 3:30–5 PM</span>
+          </div>
+          <a class="activity-link" href="https://monkeypodkitchen.com/menus/Ka-Anapali-Menu-Dinner.pdf" target="_blank">View menu</a>
+        </div>
+      </div>
+      <div class="activity-card type-night">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Midnight 🎂</div>
+              <div class="activity-title">Birthday toast!</div>
+            </div>
+            <div class="activity-emoji">🥂</div>
+          </div>
+          <div class="activity-body">Pick up a bottle of something on your way back and toast at midnight. Happy birthday eve!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="day-section" id="d6">
+    <div class="day-header">
+      <div class="day-num">6</div>
+      <div class="day-label">Day Six · 🎂 Birthday!</div>
+      <h2>Birthday Hike</h2>
+      <div class="day-date">Sunday, June 22</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🥾 Waihe'e Ridge</span>
+        <span class="vibe-tag">🎂 Birthday</span>
+        <span class="vibe-tag">🍝 Sale Pepe</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">🎉 <strong>Happy Birthday!</strong> Big day — start it on a mountain, end it at a great dinner.</div>
+      <div class="activity-card type-hike">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">7:00 AM</div>
+              <div class="activity-title">Leave for Waihe'e Ridge Trail</div>
+            </div>
+            <div class="activity-emoji">🚗</div>
+          </div>
+          <div class="activity-body">1 hour drive. Arrive by 8 AM — parking is very limited and trail gets muddy later.</div>
+          <div class="badges">
+            <span class="badge badge-tip">⚠️ Arrive early — limited parking, trail gets muddy</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-hike">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">8:00 AM</div>
+              <div class="activity-title">Waihe'e Ridge Trail</div>
+            </div>
+            <div class="activity-emoji">🥾</div>
+          </div>
+          <div class="activity-body">Stunning ridgeline views of the north coast and valleys. One of Maui's best hikes. ~3.5 hrs round trip.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">11:30 AM</div>
+              <div class="activity-title">604 Express in Wailuku</div>
+            </div>
+            <div class="activity-emoji">🍺</div>
+          </div>
+          <div class="activity-body">Quick local snack or celebratory beer post-hike. Then maybe a drive to Ho'okipa Beach Park (45 min).</div>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">12:30–4:00 PM</div>
+              <div class="activity-title">Back to Airbnb — rest up</div>
+            </div>
+            <div class="activity-emoji">🛁</div>
+          </div>
+          <div class="activity-body">Clean up, nap, get ready for your birthday dinner.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">6:30 PM</div>
+              <div class="activity-title">🎂 Birthday Dinner @ Sale Pepe</div>
+            </div>
+            <div class="activity-emoji">🍝</div>
+          </div>
+          <div class="activity-body">Italian on Maui — trust the plan. Jon booked a Resy gift card for you.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Resy gift card — booked by Jon</span>
+          </div>
+          <a class="activity-link" href="https://www.salepepemaui.com/#visit" target="_blank">Sale Pepe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 7 -->
+  <section class="day-section" id="d7">
+    <div class="day-header">
+      <div class="day-num">7</div>
+      <div class="day-label">Day Seven</div>
+      <h2>Surfing &amp; Night Out</h2>
+      <div class="day-date">Monday, June 23</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🏄 Surfing</span>
+        <span class="vibe-tag">🦷 Dragon's Teeth</span>
+        <span class="vibe-tag">🌙 Barmuda Triangle</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="activity-card type-adventure">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">10:30 AM</div>
+              <div class="activity-title">Surf Lesson</div>
+            </div>
+            <div class="activity-emoji">🏄</div>
+          </div>
+          <div class="activity-body">Meet at HI-30 (Lahaina, HI 96761), mountain side parking — free. 2-hour session. Charged June 21.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Booked · BoA (charged 6/21)</span>
+            <span class="badge badge-addr">Hawaii 30, HI-30, Lahaina, HI 96761</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">~1:00 PM</div>
+              <div class="activity-title">Lunch @ Duke's</div>
+            </div>
+            <div class="activity-emoji">🦈</div>
+          </div>
+          <div class="activity-body">Classic Maui waterfront spot.</div>
+          <a class="activity-link" href="https://www.dukesmaui.com/menus/" target="_blank">Duke's menu</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Afternoon</div>
+              <div class="activity-title">D.T. Fleming Beach + Dragon's Teeth</div>
+            </div>
+            <div class="activity-emoji">🦷</div>
+          </div>
+          <div class="activity-body">3 miles from the Airbnb. Don't skip Dragon's Teeth — a jagged lava formation right on the coast. Worth it.</div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Dinner</div>
+              <div class="activity-title">Hula Grill Ka'anapali</div>
+            </div>
+            <div class="activity-emoji">🍗</div>
+          </div>
+          <div class="activity-body">Order the Kiawe Roasted Chicken. $37. Can't miss it.</div>
+          <div class="badges">
+            <span class="badge badge-tip">👉 Get: Kiawe Roasted Chicken · $37</span>
+          </div>
+          <a class="activity-link" href="https://www.hulagrillkaanapali.com/wp-content/uploads/2026/04/26_HGK_Vinyl_Dinner_APR14.pdf" target="_blank">Hula Grill menu</a>
+        </div>
+      </div>
+      <div class="activity-card type-night">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Late Night</div>
+              <div class="activity-title">Barmuda Triangle (if you're feeling it)</div>
+            </div>
+            <div class="activity-emoji">🎶</div>
+          </div>
+          <div class="activity-body">Local nightlife, Lahaina style. Optional — no pressure.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 8 -->
+  <section class="day-section" id="d8">
+    <div class="day-header">
+      <div class="day-num">8</div>
+      <div class="day-label">Day Eight</div>
+      <h2>Zipline &amp; Black Sand Beach</h2>
+      <div class="day-date">Tuesday, June 24</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">🫁 Zipline</span>
+        <span class="vibe-tag">⚫ Black Sand</span>
+        <span class="vibe-tag">🍧 Shave Ice</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">🕖 Leave by <strong>6:45 AM</strong> — arrive 30 min before the zipline starts.</div>
+      <div class="activity-card type-adventure">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Morning</div>
+              <div class="activity-title">Dual Zipline Mountain Adventure</div>
+            </div>
+            <div class="activity-emoji">🫁</div>
+          </div>
+          <div class="activity-body">3.5 hours. They have their own parking lot.</div>
+          <div class="badges">
+            <span class="badge badge-booked">✓ Booked · Gift card #7256</span>
+            <span class="badge badge-cost">$235</span>
+          </div>
+          <a class="activity-link" href="https://www.tripadvisor.com/AttractionProductReview-g29220-d19076556-6_Dual_Zipline_Mountain_Adventure_in_Maui-Maui_Hawaii.html" target="_blank">TripAdvisor listing</a>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Lunch</div>
+              <div class="activity-title">Mala Ocean Tavern + Big Wave Shave Ice</div>
+            </div>
+            <div class="activity-emoji">🍧</div>
+          </div>
+          <div class="activity-body">Brunch at Mala, then hit Big Wave Shave Ice for dessert. Non-negotiable.</div>
+          <a class="activity-link" href="https://malatavern.com/brunch" target="_blank">Mala Ocean Tavern</a>
+        </div>
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Afternoon</div>
+              <div class="activity-title">Mākena State Park</div>
+            </div>
+            <div class="activity-emoji">⚫</div>
+          </div>
+          <div class="activity-body">1 hour drive. ~$10 entry. Three beach options: Oneuli (Black Sand), Oneloa (Big Beach), and Puu Olai (Little Beach). Hike the Puʻu Olai Cinder Cone for the view.</div>
+          <div class="badges">
+            <span class="badge badge-cost">~$10 park entry</span>
+            <span class="badge badge-tip">🥾 Hike Puʻu Olai Cinder Cone for views</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card type-food">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Dinner</div>
+              <div class="activity-title">Food truck at park entrance</div>
+            </div>
+            <div class="activity-emoji">🚚</div>
+          </div>
+          <div class="activity-body">Eat where you are. Easy end to a big day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 9 -->
+  <section class="day-section" id="d9">
+    <div class="day-header">
+      <div class="day-num">9</div>
+      <div class="day-label">Day Nine</div>
+      <h2>Last Day · Departure</h2>
+      <div class="day-date">Wednesday, June 25</div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">😌 Relax</span>
+        <span class="vibe-tag">✈️ Departure</span>
+      </div>
+    </div>
+    <div class="activity-list">
+      <div class="note-card">
+        🌺 <strong>Soak it all in.</strong> Departure is tonight — enjoy the last day slow.
+      </div>
+      <div class="activity-card type-beach">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Morning</div>
+              <div class="activity-title">Last morning at the beach</div>
+            </div>
+            <div class="activity-emoji">🌊</div>
+          </div>
+          <div class="activity-body">One more walk on Kahana Beach. Pack in the morning, leave in the afternoon.</div>
+        </div>
+      </div>
+      <div class="activity-card type-travel">
+        <div class="activity-inner">
+          <div class="activity-top">
+            <div>
+              <div class="activity-time">Night</div>
+              <div class="activity-title">Departure from OGG</div>
+            </div>
+            <div class="activity-emoji">✈️</div>
+          </div>
+          <div class="activity-body">Return rental car at OGG. Allow plenty of time — check your flight time.</div>
+          <div class="badges">
+            <span class="badge badge-tip">⏰ Arrive 2–2.5 hrs before flight</span>
+          </div>
+        </div>
+      </div>
+      <div class="note-card">
+        ✌️ <strong>Mahalo, Maui.</strong> Hope it was everything.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item" data-day="overview">
+    <span class="icon">🗺️</span>Overview
+  </button>
+  <button class="nav-item" data-day="prev">
+    <span class="icon">◀</span>Prev
+  </button>
+  <button class="nav-item" id="todayBtn">
+    <span class="icon">📍</span>Today
+  </button>
+  <button class="nav-item" data-day="next">
+    <span class="icon">▶</span>Next
+  </button>
+  <button class="nav-item" id="allDaysBtn">
+    <span class="icon">📋</span>Days
+  </button>
+</nav>
+
+<script>
+  const days = ['overview','d1','d2','d3','d4','d5','d6','d7','d8','d9'];
+  const tripStart = new Date('2026-06-17');
+  
+  let current = 'overview';
+
+  function showDay(id) {
+    if (!days.includes(id)) return;
+    document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    
+    const section = document.getElementById(id);
+    if (section) section.classList.add('active');
+    
+    document.querySelectorAll(`[data-day="${id}"]`).forEach(b => b.classList.add('active'));
+    current = id;
+
+    // Scroll day nav button into view
+    const activeBtn = document.querySelector(`.day-nav .day-btn[data-day="${id}"]`);
+    if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+    // Scroll page to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getTodayDay() {
+    const now = new Date();
+    const diff = Math.floor((now - tripStart) / (1000 * 60 * 60 * 24));
+    if (diff < 0) return 'd1';
+    if (diff > 8) return 'd9';
+    return 'd' + (diff + 1);
+  }
+
+  // Day nav buttons
+  document.querySelectorAll('.day-btn').forEach(btn => {
+    btn.addEventListener('click', () => showDay(btn.dataset.day));
+  });
+
+  // Bottom nav
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    showDay(getTodayDay());
+  });
+  document.getElementById('allDaysBtn').addEventListener('click', () => {
+    // Toggle a simple days picker overlay
+    showDayPicker();
+  });
+  document.querySelectorAll('.bottom-nav .nav-item[data-day]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = btn.dataset.day;
+      if (d === 'prev') {
+        const idx = days.indexOf(current);
+        if (idx > 0) showDay(days[idx - 1]);
+      } else if (d === 'next') {
+        const idx = days.indexOf(current);
+        if (idx < days.length - 1) showDay(days[idx + 1]);
+      } else {
+        showDay(d);
+      }
+    });
+  });
+
+  // Day picker overlay
+  function showDayPicker() {
+    const existing = document.getElementById('dayPickerOverlay');
+    if (existing) { existing.remove(); return; }
+    
+    const overlay = document.createElement('div');
+    overlay.id = 'dayPickerOverlay';
+    overlay.style.cssText = `
+      position: fixed; inset: 0; background: rgba(10,22,40,0.85);
+      z-index: 300; display: flex; align-items: flex-end;
+      animation: fadeIn 0.2s ease;
+    `;
+    
+    const labels = ['Overview','Jun 17 · Arrival','Jun 18 · Snorkeling','Jun 19 · Volcano','Jun 20 · Beach Day','Jun 21 · Parasailing','Jun 22 · Birthday 🎂','Jun 23 · Surfing','Jun 24 · Zipline','Jun 25 · Departure'];
+    
+    overlay.innerHTML = `
+      <style>@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }</style>
+      <div style="width:100%; background:#152540; border-radius:20px 20px 0 0; padding:16px 16px 84px; animation: slideUp 0.25s ease;">
+        <div style="text-align:center; margin-bottom:14px;">
+          <div style="width:40px; height:4px; background:rgba(255,255,255,0.2); border-radius:2px; margin: 0 auto 12px;"></div>
+          <div style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8A9BB0;">Jump to day</div>
+        </div>
+        ${days.map((d,i) => `
+          <button onclick="showDay('${d}'); document.getElementById('dayPickerOverlay').remove();"
+            style="width:100%; background:${current===d?'rgba(43,191,176,0.15)':'transparent'}; border:none; border-radius:10px;
+              padding:12px 14px; text-align:left; cursor:pointer; color:${current===d?'#2BBFB0':'white'};
+              font-family:Inter,sans-serif; font-size:14px; font-weight:${current===d?'600':'400'};
+              border-bottom: 1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:10px;">
+            ${current===d?'<span style="font-size:10px;">●</span>':''}<span>${labels[i]}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
+  }
+
+  // Init: show today's day if during trip, else overview
+  const startDay = getTodayDay();
+  const now = new Date();
+  const diff = Math.floor((now - tripStart) / (1000 * 60 * 60 * 24));
+  if (diff >= 0 && diff <= 8) {
+    showDay(startDay);
+  } else {
+    showDay('overview');
+  }
+</script>
+</body>
+</html>
